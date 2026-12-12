@@ -24,11 +24,12 @@ Derive ordinary design choices from the site. Ask only for a missing fact that c
 
 For new or weak artwork, decide who would open this page, what they will find there and which visible detail proves it. Compare two ideas mentally, such as the finished result versus the surprising step that produced it. Choose the one that says more at a glance. Render the winner without waiting for a concept selection unless options were requested.
 
-- **Product or tool.** Show the useful result or crop tightly around the decisive interaction with public sample data. A full dashboard shrunk to fit rarely explains the benefit.
+- **Product or tool.** Look for a recognizable mascot, a real output or a decisive interaction with public sample data. A token counter can pair its mascot with a receipt. An image studio can show the same subject in several styles.
+- **Comparison.** Pair real outputs produced under equivalent conditions. Label each side and let the reader judge. A question like “Which one is better?” works when both choices are visible and the page lets readers compare them.
 - **Article or research.** Show the unexpected comparison, object or finding. Keep the context that makes a number true. A schematic can explain a mechanism if it is clearly illustrative. Never pass invented values or synthetic screenshots off as evidence.
 - **Guide or documentation.** Show what the reader can make or fix. For example, a guide to repairing broken type can put the same word with broken and restored accents side by side.
 
-Let the image and link title do different jobs. Try showing the outcome while the title names the method. If the visual needs words, write a short hook in the page's language, keeping the detail that distinguishes it. Strip only a known brand suffix. Skip empty teasers, fake controls and promises the destination cannot fulfill.
+Let the image and link title do different jobs. Try showing the outcome while the title names the method. If words help, use a natural question a reader would ask or a plain description in the page's language. Avoid paired slogan fragments such as “One prompt. Two rides.” Keep the detail that distinguishes the page. Strip only a known brand suffix. Skip empty teasers, fake controls and promises the destination cannot fulfill.
 
 Build around one dominant subject. Use scale, a deliberate crop, contrast and quiet space to direct the eye. Let the brand shape the type, palette and framing. If art is missing, build the idea with type, a diagram or an original illustration. Set exact copy and marks separately with real fonts and logo assets.
 
