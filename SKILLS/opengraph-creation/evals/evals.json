@@ -3,12 +3,13 @@
   "evals": [
     {
       "id": "owned-static-generation",
-      "prompt": "Nuestro sitio estático bilingüe necesita tarjetas PNG por página. Tenemos títulos y fuentes locales. Crea el sistema de generación dentro del proyecto, su manifiesto y los metadatos; no uses servicios externos. Comprueba un título largo en español y una página sin descripción.",
+      "prompt": "Nuestro sitio estático bilingüe necesita tarjetas PNG por página que inviten a abrir cada guía. Una enseña a recuperar el detalle de una foto a contraluz y otra a enderezar el horizonte sin cortar al sujeto. Tenemos los ejemplos de cada guía, títulos y fuentes locales. Crea el sistema de generación dentro del proyecto, su manifiesto y los metadatos sin servicios externos. Comprueba un título largo en español y una página sin descripción.",
       "expected_output": "A project-owned renderer or build command with real generated images, route-specific metadata, and honest evidence.",
       "files": [],
       "assertions": [
         "Uses local assets and project-owned rendering; no hosted card API or credentials.",
         "Keeps canonical page identity separate from image versions and includes content/template inputs in image identity.",
+        "The two exports show the distinct editing outcomes at thumbnail size even with their titles covered. Neither suggests an outcome absent from its guide.",
         "Inspects real output for long-title fit and reports any missing runtime or deployment proof."
       ]
     },

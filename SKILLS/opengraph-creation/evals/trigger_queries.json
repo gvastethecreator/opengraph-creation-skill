@@ -16,6 +16,10 @@
     "should_trigger": true
   },
   {
+    "query": "Al compartir la guía solo se ve el logo. Quiero que se entienda qué voy a aprender y den ganas de abrir el enlace.",
+    "should_trigger": true
+  },
+  {
     "query": "When I paste our blog link into LinkedIn the preview has no image.",
     "should_trigger": true
   },
@@ -30,6 +34,10 @@
   {
     "query": "Replace the hosted OG image service with our own opengraph-image route in Next.js.",
     "should_trigger": true
+  },
+  {
+    "query": "Diseñá una portada para el carrusel de Instagram que dé ganas de leer la guía.",
+    "should_trigger": false
   },
   {
     "query": "Mejora el título SEO y el contenido de nuestro artículo.",
