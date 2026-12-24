@@ -5,7 +5,7 @@ Design a link preview around the reason someone would open the page. This agent 
 ## Quick start
 
 ```text
-npx skills add gvastethecreator/opengraph-creation
+npx skills add gvastethecreator/opengraph-creation-skill
 ```
 
 For a manual install, copy [the skill folder](SKILLS/opengraph-creation) into the directory your agent loads. Try this request in a website project.
@@ -38,6 +38,6 @@ Three prints from the studio's gallery show how the same giant cat changes acros
 
 The [landing page](docs/) uses plain HTML, CSS and JavaScript. From the repository root, run `python -m http.server 4389 --bind 127.0.0.1 --directory docs` and open [the local preview](http://127.0.0.1:4389/). No build is required.
 
-GitHub Pages serves [the project site](https://gvastethecreator.github.io/opengraph-creation/) from the `/docs` folder on `main`. To update it, edit the files in `docs/`, preview the changes and push to `main`. Keep asset paths relative. When changing an example, refresh its WebP copy in `docs/assets/` and check the printed card, playground and [social image](docs/assets/share.jpg).
+GitHub Pages serves [the project site](https://gvastethecreator.github.io/opengraph-creation-skill/) from the `/docs` folder on `main`. To update it, edit the files in `docs/`, preview the changes and push to `main`. Keep asset paths relative. When changing an example, refresh its WebP copy in `docs/assets/` and check the printed card, playground and [social image](docs/assets/share.jpg).
 
 See the [skill instructions](SKILLS/opengraph-creation/SKILL.md) and [MIT license](LICENSE).
