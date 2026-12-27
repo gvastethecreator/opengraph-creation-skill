@@ -1,3 +1,4 @@
+const local = (en, es) => document.documentElement.lang === "es" ? es : en;
 const samples = [...document.querySelectorAll('.samples button')]
 const dots = [...document.querySelectorAll('.indicators button')]
 const sites = [
@@ -26,7 +27,7 @@ function showCard(index) {
   paper.href = sites[current]
   paper.querySelector('.project').textContent = name
   if (!preview.src.startsWith('blob:')) display(sample.firstElementChild, name, current)
-  document.querySelector('#status').textContent = name + ', ' + (current + 1) + ' of ' + samples.length
+  document.querySelector('#status').textContent = name + ', ' + (current + 1) + local(" of ", " de ") + samples.length
   feed?.cancel()
   if (!reduced.matches) {
     feed = paper.animate([
@@ -52,9 +53,9 @@ const file = document.querySelector('#file')
 const error = document.querySelector('#error')
 const modes = document.querySelectorAll('.modes button')
 const formats = [
-  ['', '1.91 ∶ 1 · Landscape preview'],
-  ['mobile', '16 ∶ 9 · Small landscape preview'],
-  ['square', '1 ∶ 1 · Center crop']
+  ['', local("1.91 \u2236 1 \u00b7 Landscape preview", "1.91 ∶ 1 · Vista apaisada")],
+  ['mobile', local("16 \u2236 9 \u00b7 Small landscape preview", "16 ∶ 9 · Vista apaisada chica")],
+  ['square', local("1 \u2236 1 \u00b7 Center crop", "1 ∶ 1 · Recorte central")]
 ]
 modes.forEach((button, i) => {
   button.onclick = () => {
@@ -83,7 +84,7 @@ samples.forEach((button, i) => {
 async function openImage(source) {
   if (!source) return
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(source.type)) {
-    error.textContent = 'Choose a PNG, JPEG or WebP file.'
+    error.textContent = local("Choose a PNG, JPEG or WebP file.", "Elegí un archivo PNG, JPEG o WebP.")
     return
   }
   const image = new Image()
@@ -96,7 +97,7 @@ async function openImage(source) {
       return
     }
   } catch {
-    if (selectedImage === image) error.textContent = 'Couldn’t read this image. Try another file.'
+    if (selectedImage === image) error.textContent = local("Couldn\u2019t read this image. Try another file.", "No pudimos leer la imagen. Probá con otro archivo.")
   }
   URL.revokeObjectURL(image.src)
 }
@@ -139,10 +140,10 @@ dialog.querySelectorAll('.copy').forEach(button => {
     const source = button.previousElementSibling
     try {
       await navigator.clipboard.writeText(source.textContent)
-      feedback.textContent = source.matches('code') ? 'Install command copied.' : 'Prompt copied.'
+      feedback.textContent = source.matches('code') ? local("Install command copied.", "Comando de instalación copiado.") : local("Prompt copied.", "Pedido copiado.")
     } catch {
       window.getSelection().selectAllChildren(source)
-      feedback.textContent = 'Text selected. Use your device’s copy command.'
+      feedback.textContent = local("Text selected. Use your device\u2019s copy command.", "Texto seleccionado. Usá la opción Copiar de tu dispositivo.")
     }
   }
 })

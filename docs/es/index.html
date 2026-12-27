@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Graph Creation — Una skill para vistas previas de enlaces</title>
+<script>
+(() => {
+  const root = "/opengraph-creation-skill/";
+  const key = "language:" + "/opengraph-creation-skill/";
+  let saved;
+  try { saved = localStorage.getItem(key); } catch {}
+  const preferred = saved || (navigator.languages || [navigator.language])
+    .map(tag => tag.split("-")[0].toLowerCase())
+    .find(lang => lang === "en" || lang === "es");
+  const robot = navigator.webdriver || /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|lighthouse|google|yandex/i.test(navigator.userAgent);
+  if (!robot && new URLSearchParams(location.search).get("lang") !== "en" && location.pathname === root && preferred === "es") {
+    location.replace("/opengraph-creation-skill/es/" + location.search + location.hash);
+  }
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[data-language]");
+    if (!link) return;
+    const target = new URL(link.href);
+    target.search = location.search;
+    target.hash = location.hash;
+    target.searchParams.delete("lang");
+    try { localStorage.setItem(key, link.dataset.language); }
+    catch { target.searchParams.set("lang", link.dataset.language); }
+    link.href = target.href;
+  });
+})();
+</script>
+<meta name="description" content="Diseñá imágenes para compartir, agregá etiquetas Open Graph y revisá la vista previa con tu agente. Probá cómo se ve tu tarjeta.">
+<link rel="canonical" href="https://gvastethecreator.github.io/opengraph-creation-skill/es/">
+<link rel="alternate" hreflang="en" href="https://gvastethecreator.github.io/opengraph-creation-skill/">
+<link rel="alternate" hreflang="es" href="https://gvastethecreator.github.io/opengraph-creation-skill/es/">
+<link rel="alternate" hreflang="x-default" href="https://gvastethecreator.github.io/opengraph-creation-skill/">
+<meta property="og:title" content="Open Graph Creation — Una skill para vistas previas de enlaces">
+<meta property="og:description" content="Diseñá imágenes para compartir, agregá etiquetas Open Graph y revisá la vista previa con tu agente. Probá cómo se ve tu tarjeta.">
+<meta property="og:image" content="https://gvastethecreator.github.io/opengraph-creation-skill/es/og.jpg">
+<meta property="og:image:alt" content="Una impresora muestra la tarjeta de TokenUsage junto al título Que den ganas de abrirlo.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://gvastethecreator.github.io/opengraph-creation-skill/es/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Open Graph Creation — Una skill para vistas previas de enlaces">
+<meta name="twitter:description" content="Diseñá imágenes para compartir, agregá etiquetas Open Graph y revisá la vista previa con tu agente. Probá cómo se ve tu tarjeta.">
+<meta name="twitter:image" content="https://gvastethecreator.github.io/opengraph-creation-skill/es/og.jpg">
+<meta name="twitter:image:alt" content="Una impresora muestra la tarjeta de TokenUsage junto al título Que den ganas de abrirlo.">
+  <meta name="theme-color" content="#111111">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/dm-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script defer src="../app.js"></script>
+<style>
+.languages { display:flex; align-items:center; flex:none; font:12px/1 Arial,sans-serif; letter-spacing:normal; }
+.languages a { display:grid; place-items:center; min-width:32px; min-height:44px; font:inherit; color:inherit; opacity:.7; text-decoration:none; }
+.languages a:is([aria-current],:hover,:focus-visible) { opacity:1; text-decoration:underline; text-underline-offset:4px; }
+header.wrap{gap:10px;flex-wrap:wrap} html:lang(es) h1{font-size:min(7vw,110px)} @media(max-width:650px){html:lang(es) h1{font-size:13vw}}
+</style>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m10-1h8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.78 2.71 1.26 3.37.97.1-.75.4-1.26.73-1.55-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.82 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.79.12 3.08.74.82 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top"><img src="../assets/mark.svg" width="36" height="29" alt="">Open Graph Creation</a>
+    <nav aria-label="Principal">
+      <a href="#playground">Probá</a>
+      <a href="#workflow">Cómo funciona</a>
+      <a href="#faq">Preguntas</a>
+      <a class="github" href="https://github.com/gvastethecreator/opengraph-creation"><svg><use href="#github"/></svg>GitHub<svg class="small"><use href="#external"/></svg></a>
+    </nav>
+  <div class="languages" role="navigation" aria-label="Idioma">
+  <a href="/opengraph-creation-skill/" data-language="en" lang="en" hreflang="en">EN</a> /
+  <a href="/opengraph-creation-skill/es/" data-language="es" lang="es" hreflang="es" aria-current="page">ES</a>
+</div>
+</header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="title">
+      <div class="intro">
+        <h1 id="title">Que den<br>ganas de<br><em>abrirlo.</em></h1>
+        <p>Open Graph Creation es una skill para agentes que diseña imágenes para compartir tu proyecto, agrega las etiquetas y comprueba qué ven los rastreadores.</p>
+        <div class="actions">
+          <button class="primary" data-install><svg><use href="#terminal"/></svg>Instalá la skill</button>
+          <a class="secondary" href="#playground">Probá tu imagen<svg class="down"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="gallery" role="region" aria-label="Tarjetas publicadas" aria-roledescription="carousel">
+        <div class="machine">
+          <img class="printer" src="../assets/printer.webp" width="1983" height="793" alt="">
+          <button class="switch" aria-label="Imprimir el ejemplo siguiente" title="Imprimir el ejemplo siguiente"></button>
+          <div class="slot">
+            <a class="paper" href="https://tokenusage.gvaste.dev/">
+              <img class="print" src="../assets/tokenusage.webp" alt="La mascota de TokenUsage cuenta cubos junto a un recibo. ¿En qué se me fueron los tokens?" width="1200" height="630" fetchpriority="high">
+              <div class="imprint"><span class="project">TokenUsage</span><svg><use href="#external"/></svg><span class="size">1200 × 630</span><i></i></div>
+            </a>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="circle prev" aria-label="Ejemplo anterior"><svg><use href="#arrow"/></svg></button>
+          <div class="indicators" role="group" aria-label="Elegí un ejemplo">
+            <button aria-label="TokenUsage" aria-pressed="true"></button>
+            <button aria-label="Rollercoaster Bench" aria-pressed="false"></button>
+            <button aria-label="Cozy Studio" aria-pressed="false"></button>
+          </div>
+          <button class="circle next" aria-label="Ejemplo siguiente"><svg><use href="#arrow"/></svg></button>
+          <span class="sr" id="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block playground" id="playground">
+      <div>
+        <div class="label">Probá</div>
+        <h2>¿Qué queda <em>al recortar?</em></h2>
+        <p>Probá una vista previa más chica. Si el protagonista desaparece o cuesta leer el texto, ya sabés qué cambiar.</p>
+        <div class="samples" role="group" aria-label="Imagen de ejemplo">
+          <button aria-pressed="true" aria-label="TokenUsage"><img src="../assets/tokenusage.webp" alt="La mascota de TokenUsage cuenta cubos junto a un recibo. ¿En qué se me fueron los tokens?"></button>
+          <button aria-pressed="false" aria-label="Rollercoaster Bench"><img src="../assets/rollercoaster-bench.webp" alt="¿Cuál es mejor? Astra pasa a toda velocidad frente a una pagoda y Fable cruza un lago entre arcos luminosos."></button>
+          <button aria-pressed="false" aria-label="Cozy Studio"><img src="../assets/cozy-studio.webp" alt="Tres láminas superpuestas de un gato gigante sobre una ciudad ilustran Cozy Studio, un estudio local de imágenes con IA."></button>
+        </div>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <button class="secondary" id="choose"><svg><use href="#upload"/></svg>Elegí tu imagen</button>
+        <small>O soltá acá un PNG, JPEG o WebP. La imagen se queda en este dispositivo.</small>
+        <span id="error" role="alert"></span>
+      </div>
+      <div class="workbench">
+        <div class="modes" role="group" aria-label="Formato de vista previa">
+          <button aria-pressed="true">Apaisado</button>
+          <button aria-pressed="false">Celular</button>
+          <button aria-pressed="false">Cuadrado</button>
+        </div>
+        <div class="stage">
+          <figure>
+            <img id="preview" src="../assets/tokenusage.webp" alt="La mascota de TokenUsage cuenta cubos junto a un recibo. ¿En qué se me fueron los tokens?">
+            <figcaption><span id="name">TokenUsage</span><span id="dimensions">1200 × 630</span></figcaption>
+          </figure>
+        </div>
+        <small id="format" aria-live="polite">1.91 ∶ 1 · Vista apaisada</small>
+      </div>
+    </section>
+
+    <section class="wrap block split" id="workflow">
+      <div>
+        <div class="label">Cómo funciona</div>
+        <h2>Empezá en <em>tu repo.</em></h2>
+        <p>Instalá la skill, abrí el proyecto con tu agente de programación e indicale en qué página trabajar.</p>
+        <button class="primary" data-install><svg><use href="#terminal"/></svg>Instalá la skill</button>
+      </div>
+      <div class="steps">
+        <h3>Encontrá el gancho</h3>
+        <p>El agente lee la página y busca algo que valga la pena mostrar. En TokenUsage fue la pregunta que surgía al ver un recibo larguísimo.</p>
+        <h3>Diseñá para las redes</h3>
+        <p>El agente compone la tarjeta con tus ilustraciones, capturas o imágenes generadas. Antes de exportarla, revisa cómo se ve en miniatura.</p>
+        <h3>Conectá la vista previa</h3>
+        <p>El agente agrega las etiquetas de Open Graph y X. Después comprueba qué HTML e imagen puede obtener un rastreador. Una vez publicada la página, puede repetir la prueba con la URL pública.</p>
+      </div>
+    </section>
+    <section class="wrap block split" id="faq">
+      <div>
+        <div class="label">Preguntas</div>
+        <h2>Antes de <em>compartir.</em></h2>
+        <a class="text-link" href="https://github.com/gvastethecreator/opengraph-creation/blob/main/SKILLS/opengraph-creation/SKILL.md">Leé la skill<svg><use href="#external"/></svg></a>
+      </div>
+      <div>
+        <details><summary>¿Qué necesito para usarla?</summary><p>Un agente de programación que lea archivos SKILL.md y pueda editar tu proyecto. Si necesitás ilustraciones nuevas, dale acceso a un generador de imágenes o pasale recursos que tengas permiso para usar.</p></details>
+        <details><summary>¿Puede arreglar una vista previa?</summary><p>Sí. Pasale la URL al agente y explicale qué falla. Puede detectar etiquetas que faltan o se contradicen, enlaces rotos e imágenes que los rastreadores no pueden cargar.</p></details>
+        <details><summary>¿Necesito un servicio de imágenes?</summary><p>No. Podés guardar la imagen con el sitio. Si tenés muchas páginas, el agente puede generar una tarjeta por URL durante la compilación o desde el servidor.</p></details>
+        <details><summary>¿Todas las apps recortan igual?</summary><p>Cada app elige su diseño y puede guardar imágenes viejas en caché. Acá podés probar formatos comunes y revisar si se leen bien. Probá también el enlace publicado en las apps que usa tu público.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="../assets/mark.svg" width="32" height="26" alt="">Open Graph Creation</a>
+    <a href="https://github.com/gvastethecreator/opengraph-creation/blob/main/LICENSE">Licencia MIT</a>
+    <a href="https://github.com/gvastethecreator/opengraph-creation">GitHub<svg class="small"><use href="#external"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="install-title">
+    <button class="circle close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <h2 id="install-title">Instalá la skill</h2>
+    <p>Ejecutá este comando en la carpeta del proyecto y elegí tu agente en el instalador.</p>
+    <div class="snippet"><code>npx skills add gvastethecreator/opengraph-creation</code><button class="copy" aria-label="Copiar comando de instalación"><svg><use href="#copy"/></svg></button></div>
+    <h3>Probá este pedido</h3>
+    <div class="snippet"><span>Use Open Graph Creation to design a share card for my homepage. Show me the image at phone size, add the meta tags, and check what a crawler can fetch.</span><button class="copy" aria-label="Copiar pedido"><svg><use href="#copy"/></svg></button></div>
+    <a class="text-link" href="https://github.com/gvastethecreator/opengraph-creation#quick-start">Instalación manual<svg><use href="#external"/></svg></a>
+    <small role="status"></small>
+  </dialog>
+</body>
+</html>
