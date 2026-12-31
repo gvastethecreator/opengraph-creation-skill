@@ -7,18 +7,16 @@ description: "Design or improve page-specific Open Graph images (og:image), add 
 
 Give someone who has never seen the page a concrete reason to open it. Use project-owned assets, rendering and delivery. Keep hosted card-generation services out of the implementation.
 
-## 1. Identify the work
+## 1. Choose the shortest route
 
-Read the page or supplied material and inspect the brand assets. For site work, locate the public routes, canonical URL configuration, installed framework version and existing metadata owner (layout, file convention, CMS or plugin). Read only [the relevant stack](references/stacks.md). If the project has no public web page, identify the actual share destination before adding web infrastructure. A repository social preview belongs in the hosting platform's settings.
+Start with the page, its real title and owned assets.
 
-Choose the route that fits the request:
+- **Image only.** Design, export and inspect with the title. Stop before integration. For repository previews, confirm the share destination.
+- **Single page.** Find the canonical URL and existing metadata owner. Save editable source, put one static export in the public asset path and wire it there. Read [stack notes](references/stacks.md) only for an unresolved framework detail.
+- **Multiple pages.** Map public page types to content and metadata owners. Use [generation.md](references/generation.md) for recurring content. Share one card only where it fits every destination.
+- **Repair.** Compare the reported preview, served tags and decoded asset. Keep working art and code. Change only the failing layer.
 
-- **Image only.** Export the card and show the actual result. Skip site edits and network checks.
-- **First implementation.** For a single landing page, save an editable source, export a static image into the public asset path and wire the metadata. For a site, map the public page types to their images and metadata. Share a site card only where it accurately represents the destination. Use per-page generation for repeated content.
-- **Per-page generation.** Extend the native renderer or build tools using [generation.md](references/generation.md). Serve on the project's origin or asset domain. Replace an existing external renderer within scope once the new path works.
-- **Diagnosis or repair.** Compare the served tags, decoded image and reported preview first. Fix only the failing layer when asked to repair. Preserve working art and rendering code.
-
-Derive ordinary design choices from the site. Ask only for a missing fact that changes the output, such as an unknown production origin needed for integration. Continue independent local work while required deployment configuration is missing. Done when the scope, implementation owner, page data, and delivery path are clear.
+If the public origin is unknown, continue local work and flag the missing value before integration.
 
 ## 2. Design for the link
 
@@ -37,22 +35,15 @@ For a series, keep the brand cues stable and vary the subject or visual evidence
 
 ## 3. Export and inspect
 
-Follow the requested dimensions. Otherwise start with a 1200 x 630 PNG or JPEG under 5 MB. This landscape default fits both consumers below. Open Graph itself sets no fixed canvas size.
-
-| Consumer | Documented limits |
-|---|---|
-| [Meta](https://developers.facebook.com/docs/sharing/webmasters/images) | Minimum 200 x 200; at least 600 x 315 for the large link preview; 1200 x 630 recommended; at most 8 MB; keep close to 1.91:1 to avoid cropping |
-| [LinkedIn](https://www.linkedin.com/help/linkedin/answer/a521928) | Minimum 1200 x 627; at most 5 MB; 1.91:1 recommended; under 401 px wide renders as a small thumbnail |
-
-Check X's current card documentation before promising its limits or crop.
+Follow the requested dimensions. Otherwise start with a 1200 x 630 PNG or JPEG under 5 MB. Check the destination limits below. Open Graph itself sets no fixed canvas size.
 
 Measure actual text bounds including accents, long words and line breaks. Edit copy and spacing before shrinking type. Clipping overflow can hide missing text.
 
 Keep SVG `viewBox`, `<defs>`, gradient, mask, and clip-path references intact. Use trusted local SVGs or sanitize untrusted markup through the project's existing boundary. Do not flatten a logo by deleting definitions. Wait for fonts and images before capturing a browser-rendered card. Export a format supported by the intended consumers; PNG or JPEG is a common choice, and a source SVG is not a universally supported final card.
 
-Inspect the decoded export at full size and around 320 px wide, first alone, then with the actual link title. Check the intended crop when known. For unknown destinations, a centered square crop is a useful stress test for the focal point, not a platform guarantee. If the subject disappears, the hook is unreadable or the pair repeats itself, reframe, simplify and inspect the revised export. Provide a separate crop when the destination supports it and one composition cannot serve both.
+Open the decoded export at full size. Show a 320 px preview with the actual link title. Use the destination crop or test a centered 168 × 168 square when unknown. Name the detail that survives and decide whether to keep, reframe or supply a separate supported crop. A square stress test cannot predict every client.
 
-Done when the subject and reason to open are clear at feed size, the export matches the requested dimensions and every visible claim is supported. Report missing render proof explicitly. Click-through improvements require measured traffic.
+If the key detail disappears, a caption becomes unreadable or the image repeats the title, simplify and inspect again. For a review, identify the failure without altering the supplied art. Mark any missing render or crop proof. Click-through claims need measured traffic.
 
 ## 4. Wire page metadata
 
@@ -94,6 +85,15 @@ At the final editing boundary, inspect existing coverage and select the checks t
 - If live access or deployment is outside this task, record those checks as pending. Do not submit private URLs to external validators. Image/CDN cache and social-platform cache are separate. Meta caches images by URL and does not update them until the URL changes, so a changed card needs a new image URL from the existing pipeline. The [Meta Sharing Debugger](https://developers.facebook.com/tools/debug) re-scrapes a public page when authorized; LinkedIn's Post Inspector shows what LinkedIn reads.
 
 Done when each claim has its matching local, rendered, or live evidence. Report the files or artifact, checks completed, skipped checks and their reason, and any concrete remaining configuration or deployment step. Local validation is not platform acceptance.
+
+## Consumer limits for delivery
+
+| Consumer | Documented limits |
+|---|---|
+| [Meta](https://developers.facebook.com/docs/sharing/webmasters/images) | Minimum 200 x 200; at least 600 x 315 for the large link preview; 1200 x 630 recommended; at most 8 MB; keep close to 1.91:1 to avoid cropping |
+| [LinkedIn](https://www.linkedin.com/help/linkedin/answer/a521928) | Minimum 1200 x 627; at most 5 MB; 1.91:1 recommended; under 401 px wide renders as a small thumbnail |
+
+Check X's current card documentation before promising its limits or crop.
 
 ## Sources
 
